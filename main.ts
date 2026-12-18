@@ -6,6 +6,8 @@
 // rebuilds it. Run locally:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // Play locally: serve game/ with any static server and open index.html in Chrome.
 // Screenshots in screenshots/ are real browser renders of game/ (?shot= staging in src/main.js).
+// v2 (after blind round 2): detailed passenger portraits, centre table with the played
+// pile, and the Tide Surge mechanic (every 3rd turn, first damaging card +4).
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

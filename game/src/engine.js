@@ -34,7 +34,7 @@ export function newRun(seed) {
     hull: 36, maxHull: 36, guard: 0, oil: 3, maxOil: 3, handSize: 5,
     deck: [], hand: [], discard: [], owned: [...STARTER_DECK],
     foe: null, foeHp: 0, foeGuard: 0, foeCharge: 0, intentIdx: 0, vuln: 0,
-    playedThisTurn: [], firstCardPlayed: false,
+    playedThisTurn: [], firstCardPlayed: false, tideSurge: false,
     relics: [], relicPunch: false, relicCombo: false, relicKettle: false,
     debtsPaid: 0, damageByCrossing: [], damageThisCrossing: 0,
     log: [], draft: null, draftKind: 'card', lastEvent: '', grade: '',
@@ -71,6 +71,11 @@ export function startCrossing(s, idx) {
 }
 
 export function beginTurn(s) {
+  // Tide Surge: every 3rd turn the harbour tide rises — the first damaging
+  // card that turn hits +4. Telegraphed in the HUD so players hold a big
+  // attack for surge turns instead of spending it early.
+  s.tideSurge = s.turn % 3 === 0;
+  if (s.tideSurge) log(s, '🌊 TIDE SURGE — first damaging card this turn hits +4.');
   s.oil = s.maxOil;
   s.playedThisTurn = [];
   s.firstCardPlayed = false;
@@ -121,6 +126,7 @@ export function playCard(s, handIdx) {
   const parts = [];
   let dmg = fx.dmg || 0;
   if (dmg && s.relicPunch && !s.firstCardPlayed) { dmg += 3; parts.push('punch +3'); }
+  if (dmg && s.tideSurge) { dmg += 4; s.tideSurge = false; parts.push('🌊 tide surge +4'); }
   s.firstCardPlayed = true;
   const combo = comboBonus(s, c.suit);
   if (combo.amount) {
@@ -238,7 +244,7 @@ export function stateSummary(s) {
     game: 'LAST FERRY AT 04:40', screen: s.screen, crossing: `${s.crossing + 1}/7`,
     clock: clockLabel(s), turn: s.turn, hull: `${s.hull}/${s.maxHull}`, guard: s.guard,
     oil: `${s.oil}/${s.maxOil}`, foe: s.foe?.name, foeHp: s.foe ? `${Math.max(0, s.foeHp)}/${s.foe.hp}` : null,
-    intent: s.foe ? currentIntent(s).label : null, hand: s.hand.map((id) => CARD_BY_ID[id].name),
+    intent: s.foe ? currentIntent(s).label : null, tideSurge: s.tideSurge, hand: s.hand.map((id) => CARD_BY_ID[id].name),
     deck: s.deck.length, discard: s.discard.length, debtsPaid: `${s.debtsPaid}/18`,
     relics: s.relics, lastEvent: s.lastEvent,
     note: 'Click a card or press 1-6 to play it; Space ends the turn. Same-suit pairs/trios trigger combos.',

@@ -78,13 +78,14 @@ function stageBattleShot(s) {
   s.debtsPaid = 12;
   s.damageByCrossing = [34, 41, 47, 55];
   startCrossing(s, 4); // Widow Sable, crossing 5/7
-  s.turn = 4; s.hull = 24; s.guard = 9; s.oil = 2;
+  s.turn = 6; s.tideSurge = true; s.hull = 24; s.guard = 9; s.oil = 2;
   s.foeHp = 31; s.foeGuard = 6; s.intentIdx = 1; s.vuln = 2;
   s.hand = ['t07', 't03', 'b04', 'w05', 'r09'];
   s.deck = s.owned.slice(0, 9); s.discard = s.owned.slice(9, 17);
-  s.playedThisTurn = ['t09'];
+  s.playedThisTurn = ['t09', 't05'];
   s.log = [
-    'Riptide Hook: 7 damage, exposes +2. Tide combo building…',
+    '🌊 TIDE SURGE — first damaging card hits +4. Salt in the Ledger is loaded.',
+    'Riptide Hook: 7 damage, exposes +2. Tide PAIR +3 armed…',
     'Widow Sable braces behind +12 guard.',
     'Foghorn: 8 damage, +6 guard. The fog apologises.',
     'Crossing 5/7 — Widow Sable, owns the pier, rents the fog.',

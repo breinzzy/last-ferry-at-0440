@@ -8,7 +8,8 @@
 
 You are the night ticket-clerk of the last ferry. Six named passengers owe eighteen
 debts and would rather play cards than pay. Duel them crossing by crossing with a
-hand of 5 and 3 lantern oil a turn, chain Tide/Wind/Bell/Rope suit combos, guard
+hand of 5 and 3 lantern oil a turn, chain Tide/Wind/Bell/Rope suit combos, ride the
+Tide Surge (every 3rd turn the first damaging card hits +4), guard
 against telegraphed intents, draft 1 of 3 cards (or a relic) after every crossing,
 and face the Dawn Auditor at 04:40. Hull 0 before dawn and the ferry never sails.
 

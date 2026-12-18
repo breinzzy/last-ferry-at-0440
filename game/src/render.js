@@ -70,30 +70,41 @@ function foeCardHtml(name) {
     <b>${c.cost}</b><span>${suit.icon}</span><small>${esc(c.name)}</small><em>${esc(fxText(c))}</em></div>`;
 }
 
-// Passenger silhouette across the table, hat and rim-light per character.
+// Detailed passenger portrait across the table: painted bust with skin,
+// hair, coat, scarf/brooch, a fan of held cards and a lantern — hat and
+// rim-light per character so each crossing reads as a different person.
 export function foeFigure(foe) {
   const hats = {
-    scarf: '<path d="M70 38 Q100 8 130 38 L136 58 Q100 44 64 58 Z" fill="#3a2430"/><path d="M128 52 q14 26 4 52 l-14 -4 q6 -26 2 -44Z" fill="#3a2430"/>',
-    cap: '<path d="M66 44 Q100 16 134 44 L150 50 L134 58 Q100 46 66 58 L50 50 Z" fill="#2c2416"/>',
-    veil: '<path d="M64 30 Q100 6 136 30 L142 96 Q100 82 58 96 Z" fill="#22262e" opacity=".94"/>',
-    tricorn: '<path d="M48 52 Q100 18 152 52 Q128 66 100 60 Q72 66 48 52Z" fill="#1d2a1a"/><circle cx="100" cy="40" r="7" fill="#f2b544"/>',
-    widow: '<path d="M58 46 Q100 10 142 46 L158 54 Q100 40 42 54Z" fill="#17121f"/><path d="M62 52 q-4 44 10 66 l10 -6 q-10 -30 -8 -56Z" fill="#17121f" opacity=".8"/>',
-    twins: '<circle cx="72" cy="52" r="24" fill="#14232b"/><circle cx="128" cy="52" r="24" fill="#14232b"/><path d="M48 44 Q72 20 96 44Z" fill="#0f1a21"/><path d="M104 44 Q128 20 152 44Z" fill="#0f1a21"/>',
-    auditor: '<rect x="66" y="8" width="68" height="34" rx="4" fill="#241d10"/><rect x="52" y="40" width="96" height="8" rx="3" fill="#241d10"/><circle cx="100" cy="25" r="8" fill="#ffd97a"/>',
+    scarf: '<path d="M62 52 Q100 6 138 52 L146 76 Q100 58 54 76Z" fill="#7a3b2e"/><path d="M134 66 q20 34 8 72 l-18 -6 q8 -34 0 -58Z" fill="#7a3b2e"/><circle cx="100" cy="34" r="7" fill="#f2b544"/>',
+    cap: '<path d="M60 54 Q100 18 140 54 L162 62 L140 72 Q100 58 60 72 L38 62Z" fill="#4a3a1c"/><rect x="84" y="30" width="32" height="10" rx="4" fill="#f2b544"/>',
+    veil: '<path d="M58 36 Q100 4 142 36 L150 118 Q100 100 50 118Z" fill="#2b3138" opacity=".96"/><path d="M70 60 Q100 48 130 60 L132 104 Q100 94 68 104Z" fill="#454e59" opacity=".55"/>',
+    tricorn: '<path d="M36 62 Q100 16 164 62 Q132 80 100 72 Q68 80 36 62Z" fill="#24351f"/><circle cx="100" cy="44" r="9" fill="#f2b544"/><path d="M92 44 h16 M100 36 v16" stroke="#24351f" stroke-width="3"/>',
+    widow: '<path d="M50 56 Q100 8 150 56 L172 66 Q100 48 28 66Z" fill="#1d1626"/><path d="M56 62 q-8 58 10 92 l14 -8 q-14 -40 -12 -76Z" fill="#1d1626" opacity=".85"/><path d="M144 62 q8 58 -10 92 l-14 -8 q14 -40 12 -76Z" fill="#1d1626" opacity=".7"/><circle cx="100" cy="30" r="6" fill="#b388eb"/>',
+    twins: '<path d="M40 56 Q66 24 92 56Z" fill="#17303c"/><path d="M108 56 Q134 24 160 56Z" fill="#17303c"/>',
+    auditor: '<rect x="62" y="2" width="76" height="48" rx="5" fill="#33270f"/><rect x="44" y="48" width="112" height="10" rx="4" fill="#33270f"/><circle cx="100" cy="26" r="11" fill="#ffd97a"/><path d="M100 18 v8 l6 4" stroke="#33270f" stroke-width="3" fill="none"/>',
   };
   const twin = foe.hat === 'twins';
-  return `<svg class="foe-figure" viewBox="0 0 200 190" aria-hidden="true">
-    <ellipse cx="100" cy="182" rx="86" ry="10" fill="#000" opacity=".45"/>
-    <path d="M28 190 Q34 118 78 104 L122 104 Q166 118 172 190 Z" fill="#16242e" stroke="${foe.hue}" stroke-width="2"/>
-    ${twin
-      ? '<circle cx="72" cy="72" r="25" fill="#1b2e3a" stroke="' + foe.hue + '"/><circle cx="128" cy="72" r="25" fill="#1b2e3a" stroke="' + foe.hue + '"/>'
-      : `<circle cx="100" cy="70" r="30" fill="#1b2e3a" stroke="${foe.hue}" stroke-width="2"/>
-         <circle cx="89" cy="68" r="3.4" fill="#ffe9b8"/><circle cx="111" cy="68" r="3.4" fill="#ffe9b8"/>
-         <path d="M88 86 Q100 92 112 86" stroke="#ffe9b8" fill="none" stroke-width="2"/>`}
+  const face = (cx) => `
+    <ellipse cx="${cx}" cy="82" rx="27" ry="32" fill="#e8b98d"/>
+    <path d="M${cx - 27} 74 Q${cx} 44 ${cx + 27} 74 Q${cx + 20} 56 ${cx} 54 Q${cx - 20} 56 ${cx - 27} 74Z" fill="#3a2a1c"/>
+    <circle cx="${cx - 10}" cy="80" r="3.2" fill="#241a10"/><circle cx="${cx + 10}" cy="80" r="3.2" fill="#241a10"/>
+    <path d="M${cx - 15} 71 q5 -3 10 0 M${cx + 5} 71 q5 -3 10 0" stroke="#3a2a1c" stroke-width="2.4" fill="none"/>
+    <path d="M${cx} 82 q3 8 -1 12" stroke="#c98d5a" stroke-width="2" fill="none"/>
+    <path d="M${cx - 9} 104 Q${cx} 109 ${cx + 9} 104" stroke="#8a4b3a" stroke-width="2.6" fill="none"/>
+    <circle cx="${cx - 18}" cy="94" r="5" fill="#e07a5f" opacity=".45"/><circle cx="${cx + 18}" cy="94" r="5" fill="#e07a5f" opacity=".45"/>`;
+  return `<svg class="foe-figure" viewBox="0 0 200 230" aria-hidden="true">
+    <ellipse cx="100" cy="222" rx="92" ry="10" fill="#000" opacity=".5"/>
+    <path d="M14 230 Q22 142 74 122 L126 122 Q178 142 186 230Z" fill="#1d2f3d" stroke="${foe.hue}" stroke-width="2.5"/>
+    <path d="M74 122 L100 176 L126 122 L112 118 L100 140 L88 118Z" fill="#f4e8cf"/>
+    <path d="M88 118 L100 140 L112 118 L104 112 L96 112Z" fill="${foe.hue}"/>
+    <circle cx="100" cy="158" r="8" fill="#ffb84d" stroke="#ffe9b8" stroke-width="2"/>
+    <path d="M30 168 q30 14 52 8 M170 168 q-30 14 -52 8" stroke="${foe.hue}" stroke-width="3" fill="none" opacity=".7"/>
+    ${twin ? face(66) + face(134) : face(100)}
     ${hats[foe.hat] || ''}
-    <g transform="rotate(-14 62 140)"><rect x="44" y="112" width="34" height="50" rx="5" fill="#f4e8cf" stroke="${foe.hue}" stroke-width="2"/><text x="61" y="142" text-anchor="middle" font-size="17" fill="#7a4a12">≋</text></g>
-    <g transform="rotate(12 140 140)"><rect x="122" y="112" width="34" height="50" rx="5" fill="#f4e8cf" stroke="${foe.hue}" stroke-width="2"/><text x="139" y="142" text-anchor="middle" font-size="17" fill="#7a4a12">◉</text></g>
-    <circle cx="100" cy="128" r="9" fill="#ffb84d"/><circle cx="100" cy="128" r="16" fill="#ffb84d" opacity=".25"/>
+    <g transform="rotate(-16 46 186)"><rect x="28" y="152" width="38" height="56" rx="6" fill="#f7ecd2" stroke="${foe.hue}" stroke-width="2.5"/><text x="47" y="186" text-anchor="middle" font-size="20" fill="#7a4a12">≋</text></g>
+    <g transform="rotate(14 156 186)"><rect x="137" y="152" width="38" height="56" rx="6" fill="#f7ecd2" stroke="${foe.hue}" stroke-width="2.5"/><text x="156" y="186" text-anchor="middle" font-size="20" fill="#7a4a12">◉</text></g>
+    <circle cx="100" cy="196" r="11" fill="#ffb84d"/><circle cx="100" cy="196" r="22" fill="#ffb84d" opacity=".25"/>
+    <rect x="93" y="180" width="14" height="7" rx="2" fill="#7a4a12"/>
   </svg>`;
 }
 
@@ -128,6 +139,11 @@ export function harbourScene(s) {
       <text x="270" y="378" text-anchor="middle" font-size="17" fill="#dff6ff" font-family="Georgia">S.S. LAST FERRY · 04:40</text>
     </g>
     ${Array.from({ length: 18 }, (_, i) => `<path d="M${(i * 131) % 720} ${318 + (i % 6) * 17} q22 -7 44 0" stroke="#9fd8e8" fill="none" opacity=".35"/>`).join('')}
+    <path d="M90 120 q10 -9 20 0 q10 -9 20 0 M560 96 q9 -8 18 0 q9 -8 18 0 M640 150 q8 -7 16 0 q8 -7 16 0" stroke="#dff6ff" fill="none" stroke-width="2.4" opacity=".75"/>
+    <ellipse cx="200" cy="286" rx="230" ry="17" fill="#dff6ff" opacity=".13"/>
+    <ellipse cx="560" cy="306" rx="260" ry="15" fill="#dff6ff" opacity=".11"/>
+    <g><rect x="26" y="300" width="7" height="104" fill="#122b3a"/><circle cx="30" cy="292" r="11" fill="#ffb84d"/><circle cx="30" cy="292" r="26" fill="#ffb84d" opacity=".3"/><rect x="20" y="276" width="20" height="8" rx="3" fill="#122b3a"/></g>
+    <g><rect x="726" y="300" width="7" height="104" fill="#122b3a"/><circle cx="730" cy="292" r="11" fill="#ffb84d"/><circle cx="730" cy="292" r="26" fill="#ffb84d" opacity=".3"/><rect x="720" y="276" width="20" height="8" rx="3" fill="#122b3a"/></g>
     <path d="M0 430 L760 430 L760 404 Q380 384 0 404Z" fill="#2a1c12"/>
     <path d="M0 408 Q380 388 760 408" stroke="#f2b544" fill="none" opacity=".5"/>
   </svg>`;
@@ -155,6 +171,7 @@ export function hud(s) {
     <div class="hud-stat oil">🏮 oil <b>${'●'.repeat(s.oil)}${'○'.repeat(Math.max(0, s.maxOil - s.oil))}</b></div>
     <div class="hud-stat">Debts paid <b>${s.debtsPaid}/18</b></div>
     <div class="hud-stat">🂠 deck ${s.deck.length} · discard ${s.discard.length}</div>
+    ${s.tideSurge ? '<div class="hud-stat surge">🌊 TIDE SURGE +4</div>' : ''}
     <button class="mini" data-action="sound" title="toggle sound">🔊</button>
   </header>`;
 }
@@ -182,13 +199,18 @@ export function renderBattle(s) {
       <p class="quote">${esc(foe.quote)}</p>
       <h3>Debts owing</h3>
       <ul class="debts">${foe.debts.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
-      <p class="hint">Beat ${esc(foe.name.split(' ')[0])} and all 3 are stamped <b>PAID</b>.</p>
-      ${s.relics.length ? `<h3>Relics</h3><p class="relics">${s.relics.map((id) => { const r = RELICS.find((x) => x.id === id); return `${r.icon} ${esc(r.name)}`; }).join('<br>')}</p>` : ''}
+      <p class="hint">Win → all 3 stamped <b>PAID</b>.${s.relics.length ? ` Relics: ${s.relics.map((id) => { const r = RELICS.find((x) => x.id === id); return `${r.icon} ${esc(r.name)}`; }).join(' · ')}` : ''}</p>
     </aside>
     <section class="table">
       ${harbourScene(s)}
       <div class="foe-hand"><span class="foe-hand-label">${esc(foe.name)}’s hand</span>
         <div class="foe-cards">${foe.hand.map(foeCardHtml).join('')}</div></div>
+      <div class="table-centre">
+        <div class="played-pile">${s.playedThisTurn.length
+          ? s.playedThisTurn.map((id, i) => `<span class="played-card" style="--suit:${SUITS[CARD_BY_ID[id].suit].color};transform:rotate(${(i - 1) * 9}deg)">${SUITS[CARD_BY_ID[id].suit].icon}<small>${esc(CARD_BY_ID[id].name)}</small></span>`).join('')
+          : '<span class="played-empty">the table is empty — play a card</span>'}</div>
+        ${s.tideSurge ? '<div class="surge-banner">🌊 TIDE SURGE · first damaging card +4</div>' : ''}
+      </div>
       <div class="foe-stage">${foeFigure(foe)}</div>
       <div class="turn-banner">Turn ${s.turn} · your move, clerk — click a card or press 1–${s.hand.length}, Space ends turn</div>
     </section>
